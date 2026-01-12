@@ -1,0 +1,56 @@
+<form id="leadForm">
+  <input placeholder="Generated AC Name" id="generatedAcName">
+  <input placeholder="Full Name" id="fullName" required>
+  <input placeholder="Country" id="country">
+  <input placeholder="Location" id="location">
+  <input placeholder="Course" id="course">
+  <input placeholder="Email ID" id="email" type="email">
+  <input placeholder="Phone No" id="phone">
+  <input placeholder="LinkedIn Email" id="lkEmail">
+  <input placeholder="LinkedIn Contact" id="lkContact">
+  <input placeholder="Profile Link" id="profileLink">
+  <input placeholder="Designation" id="designation">
+  <input placeholder="Industry" id="industry">
+  <input placeholder="Company" id="company">
+  <textarea placeholder="Sonu Comment" id="sonuComment"></textarea>
+  <textarea placeholder="Pricing Followup" id="pricingFollowup"></textarea>
+  <textarea placeholder="Note 1" id="note1"></textarea>
+  <textarea placeholder="Note 2" id="note2"></textarea>
+
+  <button type="submit">Submit Lead</button>
+</form>
+
+<script>
+document.getElementById("leadForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = {
+    generatedAcName: generatedAcName.value,
+    fullName: fullName.value,
+    country: country.value,
+    location: location.value,
+    course: course.value,
+    email: email.value,
+    phone: phone.value,
+    lkEmail: lkEmail.value,
+    lkContact: lkContact.value,
+    profileLink: profileLink.value,
+    designation: designation.value,
+    industry: industry.value,
+    company: company.value,
+    sonuComment: sonuComment.value,
+    pricingFollowup: pricingFollowup.value,
+    note1: note1.value,
+    note2: note2.value
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbwaEbE7ME7eQvUsaDMO5WlIlz7jPRB9dLasUrMYgBC3_83VrZnM1Bh7ZG8apifZRE--/exec", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(resp => alert(resp.message))
+  .catch(() => alert("Error submitting lead"));
+});
+</script>
